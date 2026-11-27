@@ -3,6 +3,8 @@
 import * as React from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { PhoneMockup } from "./phone-mockup";
+import { LandscapeMockup } from "./landscape-mockup";
+import type { ScreenFrame } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
 /**
@@ -18,15 +20,21 @@ export function ScreenshotCarousel({
   note,
   bare = false,
   bareAspect,
+  frame = "phone",
+  browserLabel,
   className,
 }: {
-  shots: { src: string; alt: string }[];
+  shots: { src: string; alt: string; frame?: ScreenFrame }[];
   size?: "sm" | "md" | "lg";
   /** Shown on the empty frame when a project has no screenshots. */
   note?: string;
   /** Screenshots are store graphics with their own frame — see PhoneMockup. */
   bare?: boolean;
   bareAspect?: number;
+  /** Default frame; a shot's own `frame` wins. */
+  frame?: ScreenFrame;
+  /** Address-pill text for browser frames. */
+  browserLabel?: string;
   className?: string;
 }) {
   const track = React.useRef<HTMLDivElement>(null);
@@ -55,7 +63,13 @@ export function ScreenshotCarousel({
   if (shots.length === 0) {
     return (
       <div className={cn("flex justify-center py-4", className)}>
-        <PhoneMockup alt="Screenshot placeholder" size={size} note={note} />
+        {frame === "phone" ? (
+          <PhoneMockup alt="Screenshot placeholder" size={size} note={note} />
+        ) : (
+          <div className="flex aspect-[16/10] w-full max-w-[600px] items-center justify-center rounded-xl border border-dashed border-edge-strong text-xs text-ink-faint">
+            {note ?? "Screenshots coming soon"}
+          </div>
+        )}
       </div>
     );
   }
@@ -73,18 +87,34 @@ export function ScreenshotCarousel({
         aria-label="Project screenshots"
         className="flex snap-x snap-mandatory gap-7 overflow-x-auto scroll-smooth px-1 pb-8 pt-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {shots.map((shot, i) => (
-          <div key={shot.src} className="snap-center">
-            <PhoneMockup
-              src={shot.src}
-              alt={shot.alt}
-              size={size}
-              priority={i === 0}
-              bare={bare}
-              bareAspect={bareAspect}
-            />
-          </div>
-        ))}
+        {shots.map((shot, i) => {
+          const f = shot.frame ?? frame;
+          return (
+            // items-center keeps a phone and a landscape frame vertically
+            // centred against each other when one project mixes both.
+            <div key={shot.src} className="flex snap-center items-center">
+              {f === "phone" ? (
+                <PhoneMockup
+                  src={shot.src}
+                  alt={shot.alt}
+                  size={size}
+                  priority={i === 0}
+                  bare={bare}
+                  bareAspect={bareAspect}
+                />
+              ) : (
+                <LandscapeMockup
+                  src={shot.src}
+                  alt={shot.alt}
+                  frame={f}
+                  size={size}
+                  priority={i === 0}
+                  label={f === "browser" ? browserLabel : undefined}
+                />
+              )}
+            </div>
+          );
+        })}
       </div>
 
       {showArrows && (

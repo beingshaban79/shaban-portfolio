@@ -19,7 +19,7 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#0c0a09",
+          background: "#07070d",
           padding: 72,
           position: "relative",
         }}
@@ -34,7 +34,7 @@ export default function OpengraphImage() {
             height: 680,
             borderRadius: 9999,
             background:
-              "radial-gradient(circle, rgba(249,115,22,0.42), rgba(249,115,22,0) 70%)",
+              "radial-gradient(circle, rgba(139,92,246,0.45), rgba(139,92,246,0) 70%)",
           }}
         />
         <div
@@ -46,7 +46,7 @@ export default function OpengraphImage() {
             height: 620,
             borderRadius: 9999,
             background:
-              "radial-gradient(circle, rgba(251,191,36,0.3), rgba(251,191,36,0) 70%)",
+              "radial-gradient(circle, rgba(34,211,238,0.28), rgba(34,211,238,0) 70%)",
           }}
         />
 
@@ -61,8 +61,8 @@ export default function OpengraphImage() {
               alignItems: "center",
               justifyContent: "center",
               background:
-                "linear-gradient(135deg, #fb7185 0%, #f97316 45%, #fbbf24 100%)",
-              color: "#1c0a02",
+                "linear-gradient(135deg, #a78bfa 0%, #8b5cf6 45%, #6366f1 100%)",
+              color: "#ffffff",
               fontSize: 22,
               fontWeight: 700,
             }}
@@ -123,7 +123,7 @@ export default function OpengraphImage() {
               fontSize: 38,
               fontWeight: 600,
               background:
-                "linear-gradient(100deg, #fb7185, #f97316 40%, #fbbf24)",
+                "linear-gradient(100deg, #c4b5fd, #8b5cf6 40%, #22d3ee)",
               backgroundClip: "text",
               WebkitBackgroundClip: "text",
               color: "transparent",

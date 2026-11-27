@@ -132,10 +132,10 @@ export function Nav() {
         <div className="section-shell">
           <div
             className={cn(
-              "flex items-center justify-between gap-4 rounded-full px-4 py-2.5 transition-all duration-400 md:px-5",
-              scrolled
-                ? "glass shadow-[0_16px_50px_-24px_rgba(0,0,0,0.9)]"
-                : "border border-transparent"
+              // Glass at all times; it gets denser once content scrolls under
+              // it so the links stay readable.
+              "glass flex items-center justify-between gap-4 rounded-full px-4 py-2.5 transition-all duration-400 md:px-5",
+              scrolled && "glass-strong shadow-[0_16px_50px_-24px_rgba(0,0,0,0.9)]"
             )}
           >
             {/* Wordmark */}

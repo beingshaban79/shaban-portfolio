@@ -59,11 +59,22 @@ export function SpotlightCard({
       onPointerLeave={onLeave}
       className={cn(
         "group relative overflow-hidden rounded-panel glass",
-        "transition-colors duration-300 hover:border-edge-strong",
+        // Hover brightens every edge; the top stays the brightest, like glass
+        // catching light from above.
+        "transition-colors duration-300 hover:border-white/[0.16] hover:border-t-white/30 hover:border-l-white/20",
         className
       )}
       style={{ "--glow": 0 } as React.CSSProperties}
     >
+      {/* Light line along the top edge: violet fading to cyan, the "edge glint" */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-8 top-0 z-2 h-px opacity-75 transition-opacity duration-300 group-hover:opacity-100"
+        style={{
+          background:
+            "linear-gradient(90deg, transparent, var(--color-violet-bright) 35%, var(--color-cyan-accent) 70%, transparent)",
+        }}
+      />
       {/* spotlight layer */}
       <div
         aria-hidden

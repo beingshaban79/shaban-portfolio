@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter, Sora } from "next/font/google";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
 import { SmoothAnchors } from "@/components/layout/smooth-anchors";
@@ -13,9 +13,9 @@ const inter = Inter({
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const sora = Sora({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  variable: "--font-sora",
   display: "swap",
   weight: ["500", "600", "700"],
 });
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0c0a09",
+  themeColor: "#07070d",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -107,8 +107,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
+    <html lang="en" className={`${inter.variable} ${sora.variable}`}>
       <body className="antialiased">
+        {/* Soft glows behind the glass panels — see .ambient-backdrop in globals.css */}
+        <div aria-hidden className="ambient-backdrop" />
         <PersonSchema />
         <SmoothAnchors />
         <Nav />

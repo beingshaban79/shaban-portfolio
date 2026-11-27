@@ -1,11 +1,13 @@
 "use client";
 
-import { ArrowUpRight, Smartphone } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { GithubIcon } from "@/components/ui/brand-icons";
 import { Badge } from "@/components/ui/badge";
 import { SpotlightCard } from "@/components/shared/spotlight-card";
 import { TiltCard } from "@/components/shared/tilt-card";
 import { PhoneMockup } from "./phone-mockup";
+import { LandscapeMockup } from "./landscape-mockup";
+import { PlatformIcon } from "./platform-icon";
 import type { Project } from "@/data/projects";
 import { projectNeedsContent } from "@/lib/utils";
 
@@ -40,17 +42,28 @@ export function ProjectCard({
           showed a brand mark sliced in half. A smaller, complete device is the
           only version that's correct for both.
         */}
-        <div className="relative flex h-80 items-center justify-center overflow-hidden rounded-t-panel border-b border-edge bg-[radial-gradient(ellipse_at_50%_115%,rgba(249,115,22,0.18),transparent_65%)]">
+        <div className="relative flex h-80 items-center justify-center overflow-hidden rounded-t-panel border-b border-edge bg-[radial-gradient(ellipse_at_50%_115%,rgba(139,92,246,0.22),transparent_65%)]">
           <div className="transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:-translate-y-1.5">
-            <PhoneMockup
-              src={cover?.src}
-              alt={cover?.alt ?? `${project.name} preview`}
-              size="xs"
-              glow={false}
-              note={cover ? undefined : project.screenshotNote}
-              bare={project.storeGraphics}
-              bareAspect={project.storeGraphicsAspect}
-            />
+            {cover && (cover.frame ?? project.frame ?? "phone") !== "phone" ? (
+              <LandscapeMockup
+                src={cover.src}
+                alt={cover.alt}
+                frame={(cover.frame ?? project.frame) as "browser" | "tablet"}
+                size="xs"
+                glow={false}
+                label={project.browserLabel}
+              />
+            ) : (
+              <PhoneMockup
+                src={cover?.src}
+                alt={cover?.alt ?? `${project.name} preview`}
+                size="xs"
+                glow={false}
+                note={cover ? undefined : project.screenshotNote}
+                bare={project.storeGraphics}
+                bareAspect={project.storeGraphicsAspect}
+              />
+            )}
           </div>
 
           {project.featured && (
@@ -100,7 +113,7 @@ export function ProjectCard({
                   key={p}
                   className="inline-flex items-center gap-1 rounded-md bg-white/[0.05] px-2 py-1 text-[0.6875rem] text-ink-muted"
                 >
-                  <Smartphone className="size-3" aria-hidden />
+                  <PlatformIcon platform={p} />
                   {p}
                 </span>
               ))}

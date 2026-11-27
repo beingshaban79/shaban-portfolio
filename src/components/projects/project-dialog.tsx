@@ -118,7 +118,9 @@ export function ProjectDialog({
             size="md"
             note={project.screenshotNote}
             bare={project.storeGraphics}
-              bareAspect={project.storeGraphicsAspect}
+            bareAspect={project.storeGraphicsAspect}
+            frame={project.frame}
+            browserLabel={project.browserLabel}
           />
         </div>
 

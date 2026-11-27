@@ -2,47 +2,50 @@
 
 /* ------------------------------------------------------------------------- */
 /*  DESIGN TOKENS                                                            */
-/*  "Midnight ember": one accent gradient (rose -> orange -> amber) used      */
-/*  everywhere. One signal colour (emerald) reserved for availability / live  */
-/*  / metrics. Nothing else.                                                  */
+/*  "Nocturne": a deep blue-black base, violet for actions and highlights,   */
+/*  and a cyan glint at the end of the accent gradient. Teal is the one      */
+/*  signal colour (availability, Live badges).                               */
 /*                                                                           */
-/*  The token names (violet-*, cyan-*) are kept from the original violet/cyan */
-/*  theme so no component had to change: violet-* is now the primary orange  */
-/*  and cyan-* the amber end of the gradient.                                */
+/*  Token names (violet-*, cyan-*) are shared with earlier themes, so a      */
+/*  palette change happens here without touching components:                 */
+/*  violet-accent = primary violet, violet-bright = light-violet gradient    */
+/*  start, cyan-accent = cyan gradient end, indigo-accent = button gradient   */
+/*  end (white text stays readable on it).                                   */
 /* ------------------------------------------------------------------------- */
 
 @theme {
-  /* Base — warm near-black, never pure #000 */
-  --color-night: #0c0a09;
-  --color-night-raised: #110e0c;
-  --color-night-panel: #18130f;
+  /* Base — deep blue-black, never pure #000 */
+  --color-night: #07070d;
+  --color-night-raised: #0c0c16;
+  --color-night-panel: #12121e;
 
-  /* Primary accent — ember orange (violet-bright is the rose start of the gradient) */
-  --color-violet-accent: #f97316;
-  --color-violet-bright: #fb7185;
+  /* Primary accent — violet (violet-bright is the light start of the gradient) */
+  --color-violet-accent: #8b5cf6;
+  --color-violet-bright: #c4b5fd;
+  --color-indigo-accent: #6366f1;
 
-  /* Secondary accent — amber */
-  --color-cyan-accent: #fbbf24;
-  --color-teal-accent: #fcd34d;
+  /* Secondary accent — cyan glint */
+  --color-cyan-accent: #22d3ee;
+  --color-teal-accent: #67e8f9;
 
   /* Signal — used sparingly: availability dot, live badges, metrics */
-  --color-signal: #34d399;
+  --color-signal: #2dd4bf;
 
-  /* Text on accent fills (buttons): dark, because white on amber fails contrast */
-  --color-on-accent: #1c0a02;
+  /* Text on accent fills (buttons): white on the violet→indigo button gradient */
+  --color-on-accent: #ffffff;
 
-  /* Text — warm whites/greys to match the base */
-  --color-ink: #fafaf9;
-  --color-ink-muted: #a8a29e;
-  /* ~5.2:1 on --color-night, passes WCAG AA for small text. */
-  --color-ink-faint: #8c857e;
+  /* Text — cool whites/greys to match the base */
+  --color-ink: #f4f4fa;
+  --color-ink-muted: #a3a3b8;
+  /* ~5.6:1 on --color-night, passes WCAG AA for small text. */
+  --color-ink-faint: #8a8aa3;
 
   /* Hairlines on glass */
   --color-edge: rgba(255, 255, 255, 0.08);
   --color-edge-strong: rgba(255, 255, 255, 0.14);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-display: var(--font-sora), var(--font-inter), ui-sans-serif, sans-serif;
 
   --radius-panel: 1.25rem;
 
@@ -175,20 +178,67 @@
   padding-bottom: 0.08em;
 }
 
-/* Frosted panel — the single surface treatment used site-wide */
+/* Frosted glass — the single surface treatment used site-wide (cards, dialog,
+   secondary buttons, header).
+   - A translucent white sheen that fades from the top-left, so the panel reads
+     as a lit sheet of glass rather than a flat dark box.
+   - A heavy blur + saturation boost: whatever passes behind (the ambient glows
+     on <body>, the hero mesh, phone screenshots) shows through as soft colour.
+   - Light catches the top and left edges brighter than the bottom and right,
+     plus an inner top highlight — the "bevel" that sells real glass.
+   No pseudo-elements, so it works on any element, including buttons. */
 @utility glass {
-  background: linear-gradient(
-    155deg,
-    rgba(255, 255, 255, 0.055) 0%,
-    rgba(255, 255, 255, 0.018) 45%,
-    rgba(255, 255, 255, 0.005) 100%
-  );
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid var(--color-edge);
+  background:
+    linear-gradient(
+      150deg,
+      rgba(255, 255, 255, 0.11) 0%,
+      rgba(255, 255, 255, 0.045) 38%,
+      rgba(255, 255, 255, 0.02) 100%
+    ),
+    rgba(18, 18, 30, 0.3);
+  /* -webkit- first: the CSS minifier keeps only the LAST of the pair, and
+     Chrome ignores the prefixed one, so the standard property must win. */
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
+  backdrop-filter: blur(24px) saturate(175%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-top-color: rgba(255, 255, 255, 0.2);
+  border-left-color: rgba(255, 255, 255, 0.13);
   box-shadow:
-    0 1px 0 0 rgba(255, 255, 255, 0.05) inset,
-    0 18px 44px -24px rgba(0, 0, 0, 0.85);
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 32px 0 rgba(255, 255, 255, 0.025),
+    0 24px 60px -28px rgba(0, 0, 0, 0.9);
+}
+
+/* Denser glass for the header once the page scrolls under it: more tint so the
+   links stay readable over busy content, same edge lighting. */
+@utility glass-strong {
+  background:
+    linear-gradient(
+      150deg,
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0.05) 45%,
+      rgba(255, 255, 255, 0.025) 100%
+    ),
+    rgba(14, 14, 24, 0.58);
+  /* -webkit- first: the CSS minifier keeps only the LAST of the pair, and
+     Chrome ignores the prefixed one, so the standard property must win. */
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+}
+
+/* Soft violet / cyan glows fixed behind the whole page. They give the glass panels
+   something to frost as they scroll past — without colour behind it,
+   backdrop blur over near-black is invisible. Static (no animation), so it
+   costs one composited layer. */
+@utility ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(38rem 30rem at 8% 18%, rgba(139, 92, 246, 0.13), transparent 70%),
+    radial-gradient(42rem 34rem at 92% 48%, rgba(99, 102, 241, 0.12), transparent 70%),
+    radial-gradient(36rem 28rem at 30% 92%, rgba(34, 211, 238, 0.07), transparent 70%);
 }
 
 /* Gradient hairline border via mask — no pseudo-element juggling */
@@ -221,9 +271,9 @@
 @utility accent-gradient {
   background-image: linear-gradient(
     100deg,
-    var(--color-violet-bright),
-    var(--color-violet-accent) 40%,
-    var(--color-cyan-accent)
+    #a78bfa,
+    var(--color-violet-accent) 45%,
+    var(--color-indigo-accent)
   );
 }
 

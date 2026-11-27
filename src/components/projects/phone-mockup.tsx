@@ -151,7 +151,7 @@ export function PhoneMockup({
                 className="object-cover object-top"
               />
             ) : (
-              <div className="flex size-full flex-col items-center justify-center gap-2 bg-[radial-gradient(circle_at_50%_45%,rgba(249,115,22,0.16),transparent_65%)] px-3 text-center">
+              <div className="flex size-full flex-col items-center justify-center gap-2 bg-[radial-gradient(circle_at_50%_45%,rgba(139,92,246,0.18),transparent_65%)] px-3 text-center">
                 {note ? (
                   <ShieldOff className="size-4 text-ink-faint" aria-hidden />
                 ) : (

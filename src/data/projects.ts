@@ -41,6 +41,21 @@ export type WorkTrack = "Product Work" | "Client Work" | "Personal";
 
 export type Platform = "iOS" | "Android" | "Web" | "Tablet";
 
+/**
+ * How a screenshot is framed. "phone" (default) is the portrait phone mockup;
+ * "browser" and "tablet" are landscape frames for websites, web admin panels
+ * and tablet apps. Landscape captures should be 16:10 (1440×900 / 1280×800).
+ */
+export type ScreenFrame = "phone" | "browser" | "tablet";
+
+/**
+ * Which group a project is listed in on the page.
+ *   "mobile"    — mobile apps and games (phone-card grid). The default.
+ *   "fullstack" — web apps and multi-part systems (admin panels, APIs, POS),
+ *                 shown in their own section with wide case-study cards.
+ */
+export type ProjectCategory = "mobile" | "fullstack";
+
 export type Project = {
   slug: string;
   name: string;
@@ -52,6 +67,8 @@ export type Project = {
   role: string;
   /** Omit when the owning company isn't confirmed yet. */
   track?: WorkTrack;
+  /** Section the project is listed in. Defaults to "mobile". */
+  category?: ProjectCategory;
   platforms: Platform[];
   tech: string[];
   /** Company or "Freelance" / "Personal". */
@@ -61,7 +78,11 @@ export type Project = {
    * Screenshot paths relative to /public. Rendered in Android device frames.
    * Leave empty and the card shows a "screenshots coming" placeholder.
    */
-  screenshots: { src: string; alt: string }[];
+  screenshots: { src: string; alt: string; frame?: ScreenFrame }[];
+  /** Default frame for this project's screenshots (each shot can override). */
+  frame?: ScreenFrame;
+  /** Text in the browser frame's address pill, e.g. "visaonecanada.com". */
+  browserLabel?: string;
   /**
    * Shown on the empty phone frame when `screenshots` is empty. Use it when
    * capture is impossible rather than merely pending — a private messenger that
@@ -182,15 +203,16 @@ export const projects: Project[] = [
     slug: "pixlush",
     name: "PixLush — AI Photo Editor",
     pitch:
-      "A full photo editor that runs on your phone, plus AI tools for the edits a phone can't do alone. Live on the App Store.",
+      "A full photo editor that runs on your phone, plus AI tools, photo-to-video motion and collages. Live on the App Store.",
     description: [
       "PixLush started life as Lumo and has grown into a full product. It's two things in one app: a complete photo editor that works entirely on the phone, and a set of AI tools for the jobs a phone can't do by itself. You can open it and start editing with no account at all.",
-      "The on-device editor covers filters, light and colour adjustments, portrait retouching, crop with ready-made social sizes, stickers, text, frames and templates. Background removal, blur and colour run on a model that lives on the device, and cut-outs export as transparent PNGs. Batch editing applies one look to many photos at once, and Looks turn an edit into a short code someone else can paste to get the exact same result.",
-      "The AI side lets you describe a change in plain words and get it back, erase or replace anything you paint over, create an image from a description, and upscale small photos. These are the only features that send anything off the phone, and only after the user agrees, so the privacy story stays simple. The latest version adds motion effects that turn a photo into a short video, collages, AI avatars, wardrobe and captions, and an invite-a-friend reward.",
+      "The on-device editor covers filters and templates, light and colour adjustments, portrait retouching, crop with ready-made social sizes, stickers with blend modes, text, frames, drawing and double exposure. Background removal, blur and colour run on a model that lives on the device, and cut-outs export as transparent PNGs. Batch editing applies one look to up to 30 photos at once, collages lay out two to six photos in one picture, and Looks turn an edit into a short code someone else can paste to get the exact same result.",
+      "The AI side lets you describe a change in plain words, erase or replace anything you paint over, create an image from a description, restyle a photo as film, watercolour or anime, turn one selfie into an avatar, change outfits, write captions and upscale small photos. Version 1.1 added Motion, which turns a photo into a six-second video. Video generation runs through a server-side function that also takes the payment, so the daily limits can't be bypassed from the phone. These are the only features that send anything off the phone, and only after the user agrees in an in-app consent step.",
+      "Two smaller systems keep the app feeling alive without updates. Seasonal sticker packs for 34 festivals across many communities appear on their own, with moving dates such as Eid, Diwali and Lunar New Year calculated in the app for every year up to 2040. And an invite-a-friend link gives both people free AI edits, with the reward granted on the server.",
       "Keeping most of the work on the device was the core decision. Everyday edits are instant and free, and AI calls are saved for the edits that really need them, which keeps running costs under control on a weekly subscription.",
     ],
     role:
-      "Built the app in React Native and Expo: the full editing UI and tools, the on-device background removal and batch pipeline, the Looks share codes, the AI features and their consent flow, the free and Pro tiers with subscriptions, and the App Store release.",
+      "Built the app in React Native and Expo: the full editing UI and tools, the on-device background removal and batch pipeline, collages, the Looks share codes, the AI features and their consent flow, the Motion video pipeline and its Cloud Functions, the seasonal sticker engine, invite-a-friend referrals, the free and Pro tiers with subscriptions, and both App Store releases.",
     track: "Product Work",
     platforms: ["iOS"],
     tech: [
@@ -198,34 +220,159 @@ export const projects: Project[] = [
       "Expo",
       "On-device ML (background removal)",
       "Generative AI image editing",
+      "AI photo-to-video",
+      "Firebase (Auth, Firestore, Cloud Functions)",
       "Batch processing",
+      "Referral links",
       "Subscriptions (in-app purchases)",
       "App Store release",
     ],
     context: "Astapor Technologies",
     year: "2026",
-    /**
-     * Official App Store graphics: they already include an iPhone frame and a
-     * caption, so they render without our phone mockup.
-     */
     screenshots: [
-      { src: "/projects/pixlush/01-home-just-ask.jpg", alt: "Store graphic: PixLush home with the Just ask prompt, Create an image and Erase or replace" },
-      { src: "/projects/pixlush/02-one-tap-ai-edits.jpg", alt: "Store graphic: one-tap AI edits for beards, moustaches and clothing colour" },
-      { src: "/projects/pixlush/03-backgrounds.jpg", alt: "Store graphic: blur, colour or cut out the background" },
-      { src: "/projects/pixlush/04-filters.jpg", alt: "Store graphic: filter templates applied to a photo" },
-      { src: "/projects/pixlush/05-light-and-colour.jpg", alt: "Store graphic: brightness, contrast and an Enhance button" },
-      { src: "/projects/pixlush/06-crop.jpg", alt: "Store graphic: crop with Instagram, Story and other social sizes" },
-      { src: "/projects/pixlush/07-stickers.jpg", alt: "Store graphic: stickers and shapes on a photo" },
-      { src: "/projects/pixlush/08-text.jpg", alt: "Store graphic: adding styled text to a photo" },
-      { src: "/projects/pixlush/09-batch.jpg", alt: "Store graphic: batch editing, one look applied to many photos on the phone" },
+      { src: "/projects/pixlush/00-splash.webp", alt: "PixLush splash screen with the app icon" },
+      { src: "/projects/pixlush/01-studio-home.webp", alt: "Studio home with the Motion effects banner, the Just ask prompt and tools for creating images, erasing objects, editing and collages" },
+      { src: "/projects/pixlush/02-motion-effects.webp", alt: "Editor AI panel with Motion selected, offering to turn the photo of a lakeside cabin into a six-second video" },
+      { src: "/projects/pixlush/03-ai-avatars.webp", alt: "AI Avatars on a portrait, turning one selfie into a 3D character, anime, comic hero or oil portrait" },
+      { src: "/projects/pixlush/04-background-blur.webp", alt: "On-device background blur on a portrait with a strength slider and colour and cut-out options" },
+      { src: "/projects/pixlush/05-filter-templates.webp", alt: "Filter tab with meme, caption, poster, instant and other templates applied to a photo" },
+      { src: "/projects/pixlush/06-seasonal-stickers.webp", alt: "Sticker tab showing the seasonal Thanksgiving pack first, plus a Double exposure option" },
+      { src: "/projects/pixlush/07-collage.webp", alt: "Collage screen with three photos in a top-plus-two layout and choices for photo count, layout and canvas shape" },
+      { src: "/projects/pixlush/08-batch.webp", alt: "Batch screen applying the Clean look to six selected photos, processed on the phone" },
+      { src: "/projects/pixlush/09-create-an-image.webp", alt: "Create an image screen with a written prompt, recent prompts, ideas and shape choices" },
     ],
-    storeGraphics: true,
-    storeGraphicsAspect: 2796 / 1290,
     video: null,
     links: {
       // Region-neutral: Apple redirects to the viewer's own storefront.
       appStore: "https://apps.apple.com/app/pixlush-ai-photo-editor/id6805793117",
     },
+  },
+  {
+    slug: "waykin",
+    name: "Waykin — Wake Up Alarm Clock",
+    pitch:
+      "A mission alarm clock that keeps ringing until you solve a quick wake-up task. Live on the App Store.",
+    description: [
+      "Waykin is an alarm clock for people who sleep through everything. When it rings, it won't stop until you finish a short wake-up mission: solve a few math problems, find and photograph an object, shake the phone, do push-ups in front of the camera or read a line out loud. Up to three missions can be stacked, each with its own difficulty, so by the time the alarm is off you're actually awake.",
+      "The hard part was an alarm that rings on time when the app is closed, the phone is locked or on silent. I wrote a native Expo module for it. On iOS 26 it schedules through Apple's new AlarmKit, on iOS 17 to 25 it falls back to a chain of time-sensitive notifications, and on Android it uses AlarmManager with a foreground ring service. A wake-up check a few minutes after the mission, shown as a Live Activity on the lock screen, makes sure you don't fall back asleep.",
+      "All 15 missions run on the phone. A second native module handles the camera missions, using Apple's Vision framework on iOS and Google ML Kit on Android for object labels, barcode scanning and pose-based rep counting, and Read Aloud uses on-device speech recognition. No photo, video or audio ever leaves the device, and the app has no ads and no tracking.",
+      "Around the alarm sit Night mode with sleep sounds and sleep tracking, Insights with streaks, an on-time rate, a wake-up time chart, a weekly report and badges, custom recorded alarm sounds, and light and dark themes. Every install works with no sign-up; an optional email account backs progress up to Firebase. Pro is a weekly or monthly subscription, with a 7-day free trial on monthly.",
+    ],
+    role:
+      "Built from scratch, starting with the product brief and a clickable prototype: all screens and animations, the two native Expo modules in Swift and Kotlin (alarm engine and on-device vision), the 15 missions, Night mode, Insights and badges, the guest-first Firebase account and backup, RevenueCat subscriptions with free-plan limits, and the App Store release.",
+    track: "Product Work",
+    platforms: ["iOS"],
+    tech: [
+      "React Native (Expo, bare workflow)",
+      "TypeScript",
+      "Custom native modules (Swift & Kotlin)",
+      "AlarmKit & Live Activities",
+      "On-device ML (Apple Vision, ML Kit)",
+      "On-device speech recognition",
+      "Firebase (Auth, Firestore, Cloud Messaging)",
+      "RevenueCat",
+      "Reanimated",
+    ],
+    context: "Astapor Technologies",
+    year: "2026",
+    screenshots: [
+      { src: "/projects/waykin/00-splash.webp", alt: "Waykin splash screen with the sun-clock logo and wordmark" },
+      { src: "/projects/waykin/01-alarms.webp", alt: "Alarms home with a countdown to the next alarm, a Night mode button and two alarms with their missions" },
+      { src: "/projects/waykin/02-alarm-editor.webp", alt: "Alarm editor with a time wheel, weekday repeat, a label and three stacked wake-up missions" },
+      { src: "/projects/waykin/03-choose-missions.webp", alt: "Choose missions screen with Math, Shake and Push-ups selected in order, among Object Hunt, Sky Snap, Make Your Bed and more" },
+      { src: "/projects/waykin/04-alarm-ringing.webp", alt: "Ringing alarm with the mascot, the missions needed to turn it off, a Start mission button and a limited snooze" },
+      { src: "/projects/waykin/05-math-mission.webp", alt: "Math mission with a multiplication problem, a number pad and a note that the alarm rings again if idle" },
+      { src: "/projects/waykin/06-wake-up-success.webp", alt: "Wake-up success screen with a 22-day streak, missions done, time to get up and snoozes used" },
+      { src: "/projects/waykin/07-insights.webp", alt: "Insights with day streak, best streak, on-time rate, a weekly report and a wake-up time chart" },
+      { src: "/projects/waykin/08-night-mode.webp", alt: "Night mode with a large clock, the next alarm, sleep tracking and sleep sounds such as rain and brown noise" },
+      { src: "/projects/waykin/09-paywall.webp", alt: "Waykin Pro paywall listing all 15 missions and unlimited alarms, with monthly and weekly plans and a 7-day free trial" },
+    ],
+    video: null,
+    links: {
+      // Region-neutral: Apple redirects to the viewer's own storefront.
+      appStore: "https://apps.apple.com/app/waykin-wake-up-alarm-clock/id6831490585",
+    },
+  },
+  {
+    slug: "astafood-pos",
+    category: "fullstack",
+    name: "AstaFood POS — Restaurant Point of Sale",
+    pitch:
+      "A full restaurant POS: a React Native tablet app for staff, a web admin for owners, and a Laravel API, running on the restaurant's own PC.",
+    description: [
+      "A point-of-sale system for restaurants, built as three parts on one database: a React Native tablet app that cashiers and waiters take orders on, a web admin panel for owners and managers, and a Laravel API behind both. It runs on the restaurant's own PC over the local Wi-Fi, so orders, printing and payments keep working when the internet is down.",
+      "On the tablet, staff sign in with a PIN, open the business day and take dine-in, takeaway or delivery orders with sizes, add-ons and deals. Orders can be held, sent to the kitchen and printed straight to thermal printers over the network (ESC/POS over raw TCP, no print server), then closed and paid with a receipt and a cash-drawer kick. The day ends with a Z-report.",
+      "The admin panel covers the menu with a recipe editor, deals, inventory that is deducted automatically from recipes whenever an order is sent, edited or voided, the floor plan with live table status, customers, riders, staff roles and PINs, day close, and reports by order type, hour, category and staff with CSV export. It handles several restaurants and branches, and AI Predictions suggests what to push today from the restaurant's own sales: top sellers, best days, event favourites and rising items, worked out on the PC with nothing sent out.",
+      "Getting it into real restaurants shaped the latest stretch of work: a Windows installer that sets up the whole server in one go and activates with a one-time licence key checked by a Cloudflare Worker, menu import from the restaurant's online-ordering platform, prepared language packs so the tablet can run in other languages such as Italian while offline, and a product website.",
+    ],
+    role:
+      "Designed and built the system end to end: the MySQL schema, the Laravel API and its business rules (order states, stock deduction, totals, roles), the web admin, the React Native tablet app with direct printer support, AI Predictions, the Windows installer and licence activation, and the product website. A teammate contributed to the multi-language work.",
+    track: "Product Work",
+    platforms: ["Tablet", "Android", "Web"],
+    tech: [
+      "React Native (Expo)",
+      "TypeScript",
+      "PHP",
+      "Laravel",
+      "MySQL",
+      "REST API design",
+      "Blade, Tailwind & Alpine.js",
+      "ESC/POS thermal printing",
+      "Role-based auth",
+      "Offline-first (local network)",
+      "Windows installer & licensing",
+      "Figma",
+    ],
+    context: "Astapor Technologies",
+    year: "2025 – Present",
+    frame: "browser",
+    browserLabel: "AstaFood Admin",
+    screenshots: [
+      { src: "/projects/astafood-pos/10-admin-sign-in.webp", alt: "Admin panel sign-in for owners and managers, with a language switcher" },
+    ],
+    video: null,
+    links: {},
+  },
+  {
+    slug: "visaone-canada",
+    category: "fullstack",
+    name: "VisaOne Canada — Immigration Website Redesign",
+    pitch:
+      "A redesign prototype for a Canadian immigration consultancy: guided pathways, a two-minute assessment and online booking.",
+    description: [
+      "A clickable redesign prototype for VisaOne Canada, a licensed immigration consultancy in Mississauga. The old WordPress site had 66 pages written years ago, a 172-field assessment form and no clear next step, so visitors left before getting in touch. The new design is built around one rule: every page ends in one of three actions, which are start the free assessment, book a consultation, or call and WhatsApp.",
+      "The home page opens with a goal picker (\"What brings you to Canada?\") that sends people straight to the right pathway. The assessment is cut down to five short steps with only six required fields, and booking takes three steps with time slots shown in the visitor's own time zone. A services hub with search and goal filters links to 14 program pages, from Express Entry and provincial programs to study, work, family sponsorship and citizenship, all generated from one template.",
+      "It is designed mobile-first at 375px, with a bottom bar for Call, WhatsApp and Book on phones, and built to be found by search engines and AI answers: static pages, schema and FAQ markup, short \"In short\" answer boxes, a sitemap, llms.txt, and a redirect map so the old site's 66 URLs keep their search value. Before designing, I audited the live site page by page, checked the consultant's licence on the official register, and updated the content for this year's immigration rule changes.",
+    ],
+    role:
+      "Designed and built the prototype: the audit of the old site and the requirements checklist, the design system and every page, the assessment and booking flows, the 14 program pages, site search, the SEO and AI-search setup, the redirect map, and a scripted demo video for the client review.",
+    track: "Client Work",
+    platforms: ["Web"],
+    tech: [
+      "Astro",
+      "TypeScript",
+      "Custom CSS design system",
+      "Mobile-first responsive design",
+      "SEO & structured data",
+      "AI search (llms.txt)",
+      "Headless Chrome automation",
+    ],
+    context: "Astapor Technologies",
+    year: "2026",
+    frame: "browser",
+    browserLabel: "visaonecanada.com",
+    screenshots: [
+      { src: "/projects/visaone-canada/01-home.webp", alt: "Home page hero, Find your best way to Canada, with a goal picker asking what brings you to Canada and a licensed consultant badge" },
+      { src: "/projects/visaone-canada/02-services.webp", alt: "Pathways section with photo cards for study, work, permanent residence and visiting Canada" },
+      { src: "/projects/visaone-canada/03-free-assessment.webp", alt: "Free assessment, step one of five, choosing a goal, with a live profile summary beside the form" },
+      { src: "/projects/visaone-canada/04-book-consultation.webp", alt: "Book a consultation, step one of three, choosing a free discovery call or a full consultation" },
+      { src: "/projects/visaone-canada/05-services-hub.webp", alt: "Services hub with a search box and goal filters over all immigration programs" },
+      { src: "/projects/visaone-canada/06-express-entry.webp", alt: "Express Entry program page with an In short answer box, key facts and calls to action" },
+      { src: "/projects/visaone-canada/07-contact.webp", alt: "Contact hub with call, WhatsApp, booking and email options and the office hours" },
+      { src: "/projects/visaone-canada/08-mobile-home.webp", alt: "Home page on a phone with the bottom action bar for Call, WhatsApp and Book now", frame: "phone" },
+    ],
+    video: null,
+    links: {},
   },
   {
     slug: "pay-it-forward",
@@ -295,21 +442,17 @@ export const projects: Project[] = [
     ],
     context: "Astapor",
     year: "2025 – Present",
-    /**
-     * The app blocks screen capture, so these are the official store graphics
-     * from the Play Store listing (they already include a device frame and
-     * captions, hence `storeGraphics`).
-     */
     screenshots: [
-      { src: "/projects/lantis/01-vault.jpg", alt: "Store graphic: the Vault screen holding private chats and media, captioned Bury it deep" },
-      { src: "/projects/lantis/02-video-call.jpg", alt: "Store graphic: an in-app video call, captioned Seen but never exposed, end-to-end encrypted" },
-      { src: "/projects/lantis/03-voice-call.jpg", alt: "Store graphic: an in-app voice call screen, captioned Whispers stay hidden" },
-      { src: "/projects/lantis/04-auto-delete.jpg", alt: "Store graphic: the message expiry setting for auto-deleting messages" },
-      { src: "/projects/lantis/05-biometric-lock.jpg", alt: "Store graphic: authentication settings with passcode, Touch ID and Face ID" },
-      { src: "/projects/lantis/06-security-code.jpg", alt: "Store graphic: the security command code screen" },
-      { src: "/projects/lantis/07-contact.jpg", alt: "Store graphic: a contact profile with call, message and video call actions" },
+      { src: "/projects/lantis/00-splash.webp", alt: "Lantis launch screen with the logo and the line Keep your private information hidden" },
+      { src: "/projects/lantis/01-secure-entry.webp", alt: "The To begin screen, where the user types their security command to enter Lantis" },
+      { src: "/projects/lantis/02-subscription-plans.webp", alt: "Subscription plans for private audio calls, the media vault and video calls" },
+      { src: "/projects/lantis/03-account.webp", alt: "Account screen with usage history, payment history, auth settings, message expiry, security command code and Refer and Earn" },
+      { src: "/projects/lantis/04-vault.webp", alt: "Vault screen for media kept hidden and encrypted off the device" },
+      { src: "/projects/lantis/05-message-expiry.webp", alt: "Message expiry setting choosing how many days until messages delete themselves" },
+      { src: "/projects/lantis/06-security-command-code.webp", alt: "Security command code setup with six code boxes" },
+      { src: "/projects/lantis/07-refer-and-earn.webp", alt: "Refer and Earn screen explaining free audio and video minutes per invited friend, with a personal invite link" },
+      { src: "/projects/lantis/08-add-contact.webp", alt: "Add new contact form with first name, last name and phone number with country code" },
     ],
-    storeGraphics: true,
     video: null,
     /**
      * Region-neutral App Store URL (no country segment): Apple redirects each
@@ -734,36 +877,6 @@ export const projects: Project[] = [
     video: null,
     links: {},
   },
-  {
-    slug: "restaurant-pos",
-    name: "Restaurant POS System",
-    pitch:
-      "Full-stack point-of-sale — React Native apps for phone and tablet, Laravel API, and a web admin dashboard.",
-    description: [
-      "A point-of-sale system for restaurants covering the whole operation: taking orders on phone or tablet, tracking inventory as items sell, and managing menu, stock and staff from a web dashboard.",
-      "I was the only developer on it, which meant designing the data model before writing a line of UI. The MySQL schema covers orders, line items, menu items, inventory and staff accounts, with migrations and Eloquent models on top. The Laravel side exposes the REST API the apps consume and holds the business logic — order state transitions, stock decrements, totals. Auth is role-based, separating what waiting staff, managers and admins can each reach, because a POS where anyone can void a bill or edit prices is a liability.",
-      "The client-side had to work on two very different form factors from one codebase: a phone for table-side ordering and a tablet for the counter. Both are React Native, built from Figma designs.",
-    ],
-    role:
-      "Sole developer, full stack. Designed the MySQL schema and migrations, built the Laravel REST API and business logic, implemented role-based auth and permissions, built the web admin dashboard, and built the React Native phone and tablet apps.",
-    track: "Product Work",
-    platforms: ["iOS", "Android", "Tablet", "Web"],
-    tech: [
-      "React Native",
-      "PHP",
-      "Laravel",
-      "MySQL",
-      "REST API design",
-      "Role-based auth",
-      "Figma",
-    ],
-    context: "Astapor Technologies",
-    year: "2025",
-    screenshots: [],
-    video: null,
-    links: {},
-  },
-
 ];
 
 /* --------------------------------------------------------------------------
