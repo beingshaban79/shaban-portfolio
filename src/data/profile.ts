@@ -56,6 +56,12 @@ export const profile = {
   },
 
   languages: ["English", "Urdu", "Punjabi"],
+
+  /**
+   * Companies the apps on this page were built for or with (from the project
+   * entries). Shown as a "Apps built for" strip under the hero stats.
+   */
+  clients: ["Tapy Tech", "Astapor Technologies", "Raytech Labs", "Balawal IT House"],
 } as const;
 
 export const navItems = [
@@ -64,6 +70,7 @@ export const navItems = [
   { id: "skills", label: "Skills" },
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
+  { id: "services", label: "Services" },
   { id: "education", label: "Education" },
   { id: "contact", label: "Contact" },
 ] as const;

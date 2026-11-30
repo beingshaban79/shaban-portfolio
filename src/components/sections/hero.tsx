@@ -113,9 +113,16 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.58 }}
             className="mt-10 flex flex-wrap items-center gap-3"
           >
+            {/* Primary action is for clients; the resume stays for recruiters. */}
             <Magnetic>
-              <ButtonLink href="#projects" variant="gradient" size="lg">
-                View Projects
+              <ButtonLink href="#contact" variant="gradient" size="lg">
+                <Mail className="size-4" />
+                Start a project
+              </ButtonLink>
+            </Magnetic>
+            <Magnetic>
+              <ButtonLink href="#projects" variant="glass" size="lg">
+                View projects
                 <ArrowDown className="size-4" />
               </ButtonLink>
             </Magnetic>
@@ -123,17 +130,11 @@ export function Hero() {
               <ButtonLink
                 href={profile.links.resume}
                 download
-                variant="glass"
+                variant="outline"
                 size="lg"
               >
                 <Download className="size-4" />
                 Download Resume
-              </ButtonLink>
-            </Magnetic>
-            <Magnetic>
-              <ButtonLink href="#contact" variant="outline" size="lg">
-                <Mail className="size-4" />
-                Contact Me
               </ButtonLink>
             </Magnetic>
           </motion.div>
@@ -169,6 +170,23 @@ export function Hero() {
               </div>
             ))}
           </motion.dl>
+
+          {/* Who the apps were built for — quiet proof under the numbers */}
+          <motion.div
+            initial={reduced ? undefined : { opacity: 0, y: 14 }}
+            animate={reduced ? undefined : { opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.82 }}
+            className="mt-10 flex max-w-2xl flex-wrap items-center gap-x-5 gap-y-2"
+          >
+            <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.2em] text-ink-faint">
+              Apps built for
+            </span>
+            {profile.clients.map((c) => (
+              <span key={c} className="font-display text-sm font-medium text-ink-muted">
+                {c}
+              </span>
+            ))}
+          </motion.div>
         </div>
       </div>
 
